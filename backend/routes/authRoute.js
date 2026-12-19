@@ -1,7 +1,7 @@
 import { Router } from "express"
 import { registerUser , loginUser , verifyUser } from "../controllers/authController.js";
 
-export const router = Router()
+const router = Router()
 
 // Register Router
 
@@ -9,3 +9,5 @@ export const router = Router()
 router.post("/register", registerUser)
 router.post("/login" , loginUser)
 router.post("/verify" , verifyUser)
+
+export default router
