@@ -1,0 +1,270 @@
+{
+  "info": {
+    "name": "EventIQ APIs",
+    "description": "REST APIs for EventIQ, an event booking platform (MERN). Run Login first: the token is saved automatically and used by every other request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "eventId", "value": "" },
+    { "key": "bookingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"Test User\",\n    \"email\": \"test@gmail.com\",\n    \"password\": \"test@123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Creates a new user account and emails a verification OTP."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Account OTP",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"test@gmail.com\",\n    \"otp\": \"123456\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/verify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "verify"]
+            },
+            "description": "Verifies the account using the OTP sent to the user's email (valid for 5 minutes)."
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) {",
+                  "    pm.collectionVariables.set(\"token\", res.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"admin@eventiq.com\",\n    \"password\": \"password123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Logs in the user, sets the auth cookie and saves the JWT in the {{token}} variable. Log in as admin or user depending on the request you want to test."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Get All Events",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/event",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "event"]
+            },
+            "description": "Lists all events. Supports optional filters: ?category=tech&search=meetup"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Event by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/event/{{eventId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "event", "{{eventId}}"]
+            },
+            "description": "Returns a single event with its creator details."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Event (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"Startup Pitch Meetup\",\n    \"description\": \"Ten early-stage startups pitch to investors, followed by a networking session over coffee.\",\n    \"date\": \"2027-03-01T16:00:00.000Z\",\n    \"location\": \"Innovation Centre, Indore\",\n    \"category\": \"business\",\n    \"totalSeats\": 120,\n    \"ticketPrice\": 0,\n    \"image\": \"https://picsum.photos/seed/startuppitch/800/450\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/event/create-events",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "event", "create-events"]
+            },
+            "description": "Admin only. Creates a new event. availableSeats is set equal to totalSeats."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Event (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"title\": \"AI & Web Dev Meetup\",\n    \"description\": \"A hands-on tech meetup with talks on AI tools, modern web development and cloud.\",\n    \"category\": \"tech\",\n    \"image\": \"https://picsum.photos/seed/techmeetup/800/450\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/event/{{eventId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "event", "{{eventId}}"]
+            },
+            "description": "Admin only. Updates the given fields of an event."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Event (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/event/{{eventId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "event", "{{eventId}}"]
+            },
+            "description": "Admin only. Deletes an event."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Send Booking OTP Request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/booking/send-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "booking", "send-otp"]
+            },
+            "description": "Step 1 of booking (2FA). Emails a booking OTP to the logged-in user."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify OTP & Request Booking",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"eventId\": \"{{eventId}}\",\n    \"seats\": 1,\n    \"otp\": \"123456\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/booking",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "booking"]
+            },
+            "description": "Step 2 of booking. Verifies the OTP, reserves the seats atomically and creates a booking with status 'pending' (awaiting admin confirmation)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/booking/my",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "booking", "my"]
+            },
+            "description": "Users get their own bookings. Admins get all bookings."
+          },
+          "response": []
+        },
+        {
+          "name": "Confirm Booking (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"paymentStatus\": \"paid\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/booking/{{bookingId}}/confirm",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "booking", "{{bookingId}}", "confirm"]
+            },
+            "description": "Admin only. Confirms a pending booking. paymentStatus can be 'paid' or 'not_paid'. Sends a confirmation email to the user."
+          },
+          "response": []
+        },
+        {
+          "name": "Cancel / Reject Booking",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/booking/{{bookingId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "booking", "{{bookingId}}"]
+            },
+            "description": "A user can cancel their own booking, and an admin can cancel/reject any booking. Seats are returned to the event."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
