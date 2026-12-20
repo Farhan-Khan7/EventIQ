@@ -3,11 +3,11 @@ import bcrypt from "bcryptjs";
 import { generateOtp } from "../utils/generateOTP.js";
 import { sendOtpEmail } from "../utils/sendMail.js";
 import { otpModel } from "../models/OTP.model.js";
-import { generateToken } from "../utils/generateToken.js";
+import { generateToken } from "../utils/jwtToken.js";
 
 export const registerUser = async (req, res) => {
     try {
-        const { username, email, password } = req.body ?? {};
+        const { username, email, password , role} = req.body ?? {};
 
         if (
             typeof username !== "string" ||
@@ -32,6 +32,7 @@ export const registerUser = async (req, res) => {
             username: username,
             email: normalizedEmail,
             password: hashedPassword,
+            role
         });
 
 
