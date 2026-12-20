@@ -4,11 +4,13 @@ import env from "./config/validateEnv.js";
 import express from "express";
 import { connectToDatabase } from "./config/ConnectToDatabase.js";
 import authRoutes from "./routes/authRoute.js"
+import cookieParser from "cookie-parser";
 
 
 
 
 const app = express();
+app.use(cookieParser())
 app.use(cors());
 app.use(express.json());
 
