@@ -2,7 +2,7 @@ import userModel from "../models/User.model.js";
 import bcrypt from "bcryptjs";
 import { generateOtp } from "../utils/generateOTP.js";
 import { sendOtpEmail } from "../utils/sendMail.js";
-import { otpModel } from "../models/OTP.model.js";
+import otpModel  from "../models/OTP.model.js";
 import { generateToken } from "../utils/jwtToken.js";
 
 export const registerUser = async (req, res) => {

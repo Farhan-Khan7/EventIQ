@@ -25,4 +25,7 @@ const OTPSchema = new mongoose.Schema({
 })
 
 
-export const otpModel = mongoose.model("OTP" , OTPSchema)
+const otpModel = mongoose.model("OTP" , OTPSchema)
+
+
+export default otpModel

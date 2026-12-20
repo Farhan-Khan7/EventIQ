@@ -5,7 +5,7 @@ import express from "express";
 import { connectToDatabase } from "./config/ConnectToDatabase.js";
 import authRoutes from "./routes/authRoute.js"
 import eventRoutes from "./routes/eventRoute.js"
-// import bookingRoutes from "./routes/bookinRoute.js"
+import bookingRoutes from "./routes/bookinRoute.js"
 import cookieParser from "cookie-parser";
 
 
@@ -29,7 +29,7 @@ app.use("/api/auth", authRoutes);
 
 app.use("/api/event", eventRoutes);
 
-// app.use("/api/booking", bookingRoutes);
+app.use("/api/booking", bookingRoutes);
 
 
 
