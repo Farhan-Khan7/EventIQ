@@ -118,9 +118,12 @@ export const updateEvent = async (req, res) => {
             success: false,
             message: 'Event not found'
         });
-        res.json({
-            success: true,
-            message: "Event Update successfully!"
+        return res.status(200).json({
+            success : true,
+            message : "Event Update Successfully!",
+            data : {
+                event
+            }
         })
     } catch (error) {
         console.log(`create events controller failed ${error}`)

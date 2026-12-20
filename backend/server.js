@@ -12,12 +12,6 @@ import cookieParser from "cookie-parser";
 const app = express();
 app.use(cookieParser()); 
 
-app.use((req, res, next) => {
-  console.log("cookie header 16 :", req.headers.cookie);
-  console.log("req.cookies 17:", req.cookies);
-  next();
-});
-
 
 app.use(cors());
 app.use(express.json());

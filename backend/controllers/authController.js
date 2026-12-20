@@ -7,7 +7,7 @@ import { generateToken } from "../utils/jwtToken.js";
 
 export const registerUser = async (req, res) => {
     try {
-        const { username, email, password , role} = req.body ?? {};
+        const { username, email, password } = req.body ?? {};
 
         if (
             typeof username !== "string" ||
@@ -32,7 +32,6 @@ export const registerUser = async (req, res) => {
             username: username,
             email: normalizedEmail,
             password: hashedPassword,
-            role
         });
 
 
@@ -139,7 +138,7 @@ export const loginUser = async (req, res) => {
         });
 
         return res.status(200).json({
-            success: false,
+            success: true,
             message: "Login successful.",
             data: {
                 id: user._id,
